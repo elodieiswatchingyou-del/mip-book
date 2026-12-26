@@ -46,7 +46,7 @@ public final class MiPBookPlugin extends JavaPlugin implements CommandExecutor, 
         Path example = articlesDirectory.resolve("example.txt");
         if (Files.notExists(example)) {
             Files.writeString(example,
-                    "MiP-Book 示例文章\\n\\n把自己的 .txt 文件放进 articles 文件夹，然后使用 /bookimport 文件名。\\n支持中文、英文和自然段。",
+                    "MiP-Book 示例文章\n\n把自己的 .txt 文件放进 articles 文件夹，然后使用 /bookimport 文件名。\n支持中文、英文和自然段。",
                     StandardCharsets.UTF_8);
         }
     }
@@ -151,10 +151,10 @@ public final class MiPBookPlugin extends JavaPlugin implements CommandExecutor, 
     }
 
     private List<String> splitIntoPages(String text) {
-        String normalized = text.replace("\\r\\n", "\\n").replace('\\r', '\\n');
+        String normalized = text.replace("\r\n", "\n").replace('\r', '\n');
         List<String> pages = new ArrayList<>();
         StringBuilder page = new StringBuilder();
-        String[] paragraphs = normalized.split("\\n", -1);
+        String[] paragraphs = normalized.split("\n", -1);
         for (int i = 0; i < paragraphs.length; i++) {
             String paragraph = paragraphs[i];
             String remaining = paragraph;
@@ -179,7 +179,7 @@ public final class MiPBookPlugin extends JavaPlugin implements CommandExecutor, 
                 }
             }
             if (i < paragraphs.length - 1) {
-                if (page.length() < PAGE_LIMIT) page.append('\\n');
+                if (page.length() < PAGE_LIMIT) page.append('\n');
                 else {
                     pages.add(page.toString());
                     page.setLength(0);
