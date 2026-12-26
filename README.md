@@ -37,3 +37,6 @@ Permission: `mipbook.admin` (default: operators).
 - If the inventory is full, extra books are dropped safely at the player's location.
 
 Formatting such as Word styles, images, and PDF layout is not imported; use a UTF-8 `.txt` file.
+
+
+Build workflow YAML has been validated and corrected.
