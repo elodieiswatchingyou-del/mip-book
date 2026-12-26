@@ -1,0 +1,15 @@
+name: MiP-Book
+version: '${version}'
+main: com.enigma.mipbook.MiPBookPlugin
+api-version: '1.21'
+author: Enigma
+description: Import UTF-8 text articles into Minecraft written books.
+commands:
+  bookimport:
+    description: Import a text article into a written book.
+    usage: /bookimport <filename|list|reload> [title]
+    aliases: [bookin]
+permissions:
+  mipbook.admin:
+    description: Allows importing articles and reloading the plugin.
+    default: op
